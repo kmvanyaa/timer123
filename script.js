@@ -5,7 +5,7 @@ localStorage.setItem('visits', visits);
 const visitCounter = document.getElementById('visit-counter');
 if (visitCounter) visitCounter.textContent = "Вы зашли сюда " + visits + " раз(а)";
 
-// --- Цитаты с эффектом печатной машинки ---
+// --- Цитаты с эффектом печатной машинки --- 
 const quotes = [
     "Всё получится! Главное — не сдаваться.",
     "Каждый день — это новый шанс.",
