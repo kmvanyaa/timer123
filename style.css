@@ -13,7 +13,7 @@ body {
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
 }
-
+  
 /* Градиентный заголовок */
 h1 {
     background: linear-gradient(90deg, #ff00ff, #00ffff);
