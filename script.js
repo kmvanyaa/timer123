@@ -1,5 +1,5 @@
 // --- Счётчик посещений ---
-let visits = localStorage.getItem('visits') || 0;
+let visits = localStorage.getItem('visits') || 0;  
 visits++;
 localStorage.setItem('visits', visits);
 const visitCounter = document.getElementById('visit-counter');
