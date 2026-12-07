@@ -491,3 +491,31 @@ function createLantern() {
     document.body.appendChild(lantern); setTimeout(() => lantern.remove(), duration * 1000);
 }
 setInterval(createLantern, 5000);
+// --- Кнопка "Поделиться" ---
+const shareBtn = document.createElement('button');
+shareBtn.id = 'share-btn';
+shareBtn.innerHTML = '🔗'; // Иконка ссылки
+shareBtn.title = 'Скопировать ссылку на сайт';
+document.body.appendChild(shareBtn);
+
+// Создаем элемент для уведомления (он спрятан за верхним краем экрана)
+const toast = document.createElement('div');
+toast.className = 'copy-toast';
+toast.textContent = 'Ссылка скопирована! 🎄';
+document.body.appendChild(toast);
+
+shareBtn.addEventListener('click', () => {
+    // Копируем текущую ссылку в буфер обмена
+    navigator.clipboard.writeText(window.location.href).then(() => {
+        // Показываем уведомление
+        toast.classList.add('show');
+        
+        // Прячем уведомление через 2.5 секунды
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 2500);
+    }).catch(err => {
+        // Если браузер заблокировал копирование (такое бывает), показываем ссылку в окошке
+        alert('Ваша ссылка: ' + window.location.href);
+    });
+});
