@@ -510,3 +510,49 @@ button, a {
         opacity: 0; 
     }
 }
+/* Кнопка "Поделиться" */
+#share-btn {
+    position: fixed;
+    bottom: 30px;
+    left: 150px; /* Рядом с музыкальной кнопкой */
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba(0, 255, 255, 0.2);
+    color: #00ffff;
+    border: 2px solid #00ffff;
+    cursor: pointer;
+    z-index: 10000;
+    font-size: 20px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+    transition: all 0.3s ease;
+}
+
+#share-btn:hover {
+    background: #00ffff;
+    color: #2d1b4e;
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(0, 255, 255, 0.8);
+}
+
+/* Уведомление о копировании */
+.copy-toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    background: #00ff88;
+    color: #1a1a2e;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-weight: bold;
+    z-index: 100000;
+    box-shadow: 0 5px 15px rgba(0, 255, 136, 0.4);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    pointer-events: none;
+}
+
+.copy-toast.show {
+    transform: translateX(-50%) translateY(0);
+}
