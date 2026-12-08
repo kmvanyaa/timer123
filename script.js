@@ -519,3 +519,9 @@ shareBtn.addEventListener('click', () => {
         alert('Ваша ссылка: ' + window.location.href);
     });
 });
+// --- Секретное послание в консоли ---
+console.log(
+    "%c🎄 С Новым годом! 🎄\n%cПривет, разработчик! Если ты видишь это сообщение, значит, тебе интересно, как устроен этот сайт.\nСделано с ❤️ Аней в 2026 году.",
+    "color: #ff00ff; font-size: 24px; font-weight: bold; text-shadow: 2px 2px 0px #000;",
+    "color: #00ffff; font-size: 16px; font-family: monospace;"
+);
