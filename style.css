@@ -556,3 +556,25 @@ button, a {
 .copy-toast.show {
     transform: translateX(-50%) translateY(0);
 }
+/* Мигающие двоеточия между блоками */
+.block {
+    position: relative; /* Чтобы двоеточия встали ровно */
+}
+
+.block:not(:last-child)::after {
+    content: ':';
+    position: absolute;
+    right: -22px; /* Сдвигаем вправо в промежуток между блоками */
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 45px;
+    font-weight: bold;
+    color: #ffffff;
+    animation: blinkColon 1s infinite;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+@keyframes blinkColon {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
