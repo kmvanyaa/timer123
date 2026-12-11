@@ -525,3 +525,28 @@ console.log(
     "color: #ff00ff; font-size: 24px; font-weight: bold; text-shadow: 2px 2px 0px #000;",
     "color: #00ffff; font-size: 16px; font-family: monospace;"
 );
+// --- Динамическая иконка вкладки (Favicon) ---
+function updateFavicon() {
+    const daysLeft = parseInt(document.getElementById('days').textContent);
+    let emoji = '🎄'; // По умолчанию ёлочка
+    
+    if (daysLeft <= 0) {
+        emoji = '🎆'; // Новый год наступил
+    } else if (daysLeft < 10) {
+        emoji = '🎁'; // Осталось меньше 10 дней
+    } else if (daysLeft < 30) {
+        emoji = '❄️'; // Осталось меньше месяца
+    }
+
+    // Создаем SVG иконку с нужным эмодзи
+    const favicon = document.querySelector("link[rel*='icon']") || document.createElement('link');
+    favicon.type = 'image/svg+xml';
+    favicon.rel = 'shortcut icon';
+    favicon.href = `data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>${emoji}</text></svg>`;
+    
+    document.head.appendChild(favicon);
+}
+
+// Запускаем обновление иконки каждую секунду (вместе с таймером)
+setInterval(updateFavicon, 1000);
+updateFavicon();
