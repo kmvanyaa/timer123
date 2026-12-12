@@ -578,3 +578,51 @@ button, a {
     0%, 100% { opacity: 1; }
     50% { opacity: 0; }
 }
+/* Экран загрузки (Preloader) */
+#preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #2d1b4e;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 999999; /* Поверх всего */
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+#preloader.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Крутящаяся снежинка */
+.preloader-spinner {
+    font-size: 60px;
+    animation: spin 2s linear infinite;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 10px #00ffff);
+}
+
+.preloader-text {
+    color: #00ffff;
+    font-size: 18px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    letter-spacing: 2px;
+    animation: pulseText 1.5s infinite alternate;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.2); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes pulseText {
+    from { opacity: 0.5; }
+    to { opacity: 1; text-shadow: 0 0 15px #00ffff; }
+}
