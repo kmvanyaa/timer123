@@ -626,3 +626,26 @@ button, a {
     from { opacity: 0.5; }
     to { opacity: 1; text-shadow: 0 0 15px #00ffff; }
 }
+/* Морозные узоры по краям экрана */
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Чтобы не мешало кликать по сайту */
+    z-index: 99998; /* Поверх фона, но под кнопками */
+    
+    /* Создаем эффект мороза с помощью теней */
+    box-shadow: 
+        inset 0 0 60px rgba(0, 255, 255, 0.15), 
+        inset 0 0 20px rgba(255, 255, 255, 0.2);
+        
+    /* Добавляем легкую текстуру */
+    background-image: 
+        radial-gradient(circle at 0% 0%, rgba(255,255,255,0.1) 0%, transparent 20%),
+        radial-gradient(circle at 100% 0%, rgba(255,255,255,0.1) 0%, transparent 20%),
+        radial-gradient(circle at 0% 100%, rgba(255,255,255,0.1) 0%, transparent 20%),
+        radial-gradient(circle at 100% 100%, rgba(255,255,255,0.1) 0%, transparent 20%);
+}
